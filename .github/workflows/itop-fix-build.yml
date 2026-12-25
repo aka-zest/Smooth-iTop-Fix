@@ -1,0 +1,24 @@
+name: Build iTop compatibility fix (Windows)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows-x64:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup update stable --no-self-update && rustup default stable
+      - run: cargo test --workspace --locked
+      - run: cargo build --release --locked -p smooth-shell
+      - uses: actions/upload-artifact@v4
+        with:
+          name: smooth-itop-fix-x64
+          path: |
+            target/release/smooth.exe
+            FIX_README_RU.md
+            LICENSE
+          if-no-files-found: error
